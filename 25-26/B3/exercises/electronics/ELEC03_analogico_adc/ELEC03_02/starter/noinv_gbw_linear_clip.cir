@@ -1,0 +1,19 @@
+* ELEC03.02 - Etapa no inversora Av=11, Vref=1.65 V, alimentacion 0..3.3 V (0.10 Vp lineal vs 0.30 Vp recortado)
+Vref vref 0 DC 1.65
+Vin_lin in_lin vref SIN(0 0.10 1k)
+Vin_clp in_clp vref SIN(0 0.30 1k)
+B_lin out_lin 0 V = max(0.05, min(3.25, 1.65 + 11.0*(v(in_lin)-1.65)))
+B_clp out_clp 0 V = max(0.05, min(3.25, 1.65 + 11.0*(v(in_clp)-1.65)))
+Rload1 out_lin 0 100k
+Rload2 out_clp 0 100k
+.tran 10u 2m
+.control
+run
+meas tran lin_max max v(out_lin)
+meas tran lin_min min v(out_lin)
+meas tran clp_max max v(out_clp)
+meas tran clp_min min v(out_clp)
+print lin_max lin_min clp_max clp_min
+quit
+.endc
+.end

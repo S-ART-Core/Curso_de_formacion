@@ -1,0 +1,18 @@
+* Capitulo 13 - Interruptor MOSFET canal N en lado bajo (logica 3.3 V, carga 33 ohm)
+V_dd vdd 0 DC 3.3
+V_gpio gpio 0 PULSE(0 3.3 10u 20n 20n 30u 80u)
+R_gate gpio gate 100
+R_pd gate 0 100k
+R_load vdd drain 33
+M1 drain gate 0 0 NMOS_LOGIC
+.model NMOS_LOGIC NMOS(LEVEL=1 VTO=1.0 KP=12.0 RD=0.05 RS=0.05 CGSO=120p CGDO=40p)
+
+.control
+set wr_vecnames
+set wr_singlescale
+tran 0.2u 80u
+let i_load = (v(vdd) - v(drain)) / 33
+wrdata mosfet_tran.txt v(gate) v(drain) i_load
+quit
+.endc
+.end

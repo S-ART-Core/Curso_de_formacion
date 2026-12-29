@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+project(blink_minimal C CXX ASM)
+pico_sdk_init()
+add_executable(blink_minimal main.c)
+target_link_libraries(blink_minimal pico_stdlib)
+pico_add_extra_outputs(blink_minimal)

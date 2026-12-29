@@ -1,0 +1,14 @@
+{
+  "simulator": "ngspice-47",
+  "vf_at_10mA_V": {
+    "schottky": 0.24,
+    "silicon_pn": 0.694,
+    "led_red": 2.164
+  },
+  "mosfet_switch_at_25us": {
+    "vds_on_mV": 13.58,
+    "id_on_mA": 99.59,
+    "rds_eff_ohm": 0.1364,
+    "p_cond_mW": 1.353
+  }
+}

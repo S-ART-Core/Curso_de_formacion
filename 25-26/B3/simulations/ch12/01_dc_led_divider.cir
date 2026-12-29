@@ -1,0 +1,21 @@
+* Capitulo 12 - Ejemplo 1: Circuito LED (3.3 V) y divisor cargado (5 V)
+V_led vcc_led 0 DC 3.3
+R_led vcc_led n_led 270
+D_led n_led 0 LED_RED
+.model LED_RED D(IS=1e-22 N=1.8 RS=2.0)
+
+* Divisor de tension 10k / 10k sin carga y con carga RL=10k
+V_in vin 0 DC 5.0
+R1_u vin vout_unloaded 10k
+R2_u vout_unloaded 0 10k
+
+R1_l vin vout_loaded 10k
+R2_l vout_loaded 0 10k
+R_load vout_loaded 0 10k
+
+.control
+op
+print v(n_led) i(V_led) v(vout_unloaded) v(vout_loaded)
+quit
+.endc
+.end

@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "SolarSense_H4")(type "KiCad")(uri "${KIPRJMOD}/SolarSense_H4_2.kicad_sym")(options "")(descr "H4.2 exact-project symbols: TLV6004IPWR pin map and Vishay K857PE electrical pin map"))
+)

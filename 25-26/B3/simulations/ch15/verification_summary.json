@@ -1,0 +1,11 @@
+{
+  "simulator": "ngspice-47",
+  "Cb_pF": 70.0,
+  "tr_400k_4k7_ns": 278.8,
+  "tr_400k_22k_reached_VIH": false,
+  "vmax_400k_22k_V": 1.807,
+  "tr_step_4k7_ns": 278.8,
+  "tr_step_22k_ns": 1304.8,
+  "analytical_4k7_ns": 278.8,
+  "analytical_22k_ns": 1304.8
+}

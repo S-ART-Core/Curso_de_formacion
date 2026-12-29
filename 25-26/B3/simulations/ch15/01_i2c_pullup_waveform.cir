@@ -1,0 +1,24 @@
+* Capitulo 15 - Simulacion ngspice-47 de bus I2C open-drain a 400 kHz (Cb = 70 pF)
+V_dd vdd 0 DC 3.3
+V_drv drv 0 PULSE(0 3.3 0.4u 15n 15n 1.25u 2.5u)
+
+* Bus A: Rp = 4.7 kOhm (SolarSense, cumple Fast-mode tr <= 300 ns)
+R_pA vdd bus_4k7 4.7k
+C_bA bus_4k7 0 70p
+M_A bus_4k7 drv 0 0 NMOS_OD
+
+* Bus B: Rp = 22 kOhm (pull-up demasiado alto, viola tr <= 300 ns)
+R_pB vdd bus_22k 22k
+C_bB bus_22k 0 70p
+M_B bus_22k drv 0 0 NMOS_OD
+
+.model NMOS_OD NMOS(LEVEL=1 VTO=1.0 KP=8.0 RD=0.5 RS=0.5)
+
+.control
+set wr_vecnames
+set wr_singlescale
+tran 5n 5.5u
+wrdata i2c_tran.txt v(bus_4k7) v(bus_22k)
+quit
+.endc
+.end

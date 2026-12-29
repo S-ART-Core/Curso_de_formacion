@@ -1,0 +1,32 @@
+{
+  "simulator": "ngspice-47",
+  "dc_stdout": [
+    "Circuit: * capitulo 12 - ejemplo 1: circuito led (3.3 v) y divisor cargado (5 v)",
+    "",
+    "Doing analysis at TEMP = 27.000000 and TNOM = 27.000000",
+    "",
+    "Using SPARSE 1.3 as Direct Linear Solver",
+    "",
+    "No. of Data Rows : 1",
+    "v(n_led) = 2.114484e+00",
+    "i(v_led) = -4.39080e-03",
+    "v(vout_unloaded) = 2.500000e+00",
+    "v(vout_loaded) = 1.666667e+00",
+    "ngspice-47 done"
+  ],
+  "activity_stdout": [
+    "No. of Data Rows : 1",
+    "v(anode) = 2.114484e+00",
+    "i(v_sup) = -4.55580e-03",
+    "v(vmid) = 1.650000e+00",
+    "Doing analysis at TEMP = 27.000000 and TNOM = 27.000000",
+    "",
+    "Using SPARSE 1.3 as Direct Linear Solver",
+    "",
+    "No. of Data Rows : 121",
+    "ngspice-47 done"
+  ],
+  "tran_max_abs_error_mV": 0.033,
+  "ac_mag_max_abs_error_dB": 0.0,
+  "ac_phase_max_abs_error_deg": 0.0
+}
