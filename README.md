@@ -1,51 +1,26 @@
-# Curso de Formación — S-ART
+# Curso de formación de S-ART
 
-Repositorio del curso de onboarding y formación práctica para nuevos miembros de S-ART.
+Repositorio del curso de formación práctica de nuevos miembros de S-ART. Cada promoción tiene su propia estructura de bloques, materiales y entregas, de manera que se pueda actualizar el programa sin alterar el trabajo de promociones anteriores.
 
-## Estructura
-- `B0/` Fundamentos + herramientas (Git/GitHub, Python primer, telemetría)
-- `B1/` Introducción a la Mecánica Orbital
-- `B2/` Fundamentos de la Ingeniería de Sistemas ([guía](B2/docs/guia_bloque2.pdf))
-- `B3/` 𝙇𝙤𝙖𝙙𝙞𝙣𝙜…
-- `shared/` Recursos comunes (plantillas, runbooks globales)
+## Promociones
 
-## Cómo empezar (nuevo miembro)
-1. Entra en `B0/docs/00_onboarding/course_overview.md`
-2. Sigue las instrucciones del Bloque 0
-3. Entrega todo por Pull Request (no se permiten commits a `main`)
+| Promoción | Bloques disponibles |
+| --- | --- |
+| [2025–2026](25-26/README.md) | [B0](25-26/B0/README.md), [B1](25-26/B1/README.md) y [B2](25-26/B2/docs/README.md) |
+| [2026–2027](26-27/README.md) | [B0](26-27/B0/README.md) y [B1 (guía de referencia)](26-27/B1/README.md) |
 
-## B0 — Telemetría (rápido)
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+Si perteneces a la promoción 2026–2027, empieza por su [Bloque 0](26-27/B0/README.md). Dentro de cada bloque encontrarás los materiales y las instrucciones de entrega.
 
-python3 B0/src/telemetry/tm_plot.py --in B0/data/tm_case_01.csv --out B0/outputs/tm_plot.png
-python3 B0/src/telemetry/tm_analyze.py --in B0/data/tm_case_01.csv
-```
+## Entregas
 
-## Reglas del curso
-- Si no está en el repo, no existe.
-- Entregas siempre por PR + review.
-- No subir archivos grandes (datasets, binarios, vídeos).
+Trabaja en tu fork y presenta cada actividad mediante una pull request (PR) dirigida a `master`. Guarda los archivos dentro de la carpeta de tu promoción, bloque, usuario y actividad. Consulta las [instrucciones de contribución](CONTRIBUTING.md) y la [plantilla de PR](shared/templates/pr_template.md).
 
-## Bloque 0 (guía y entregas)
-- Guía: `B0/docs/block0_guide.pdf`
-- B0.1 (notes): `B0/docs/cubesat_notes/README.md`
-- Runbook B0.2 (Git/PR): `B0/docs/runbooks/rb_b0_2_git_pr.md`
-- Runbook B0.3 (telemetría): `B0/docs/runbooks/rb_b0_3_tm.md`
+Los profesores revisan las entregas en el mismo repositorio. Mantén las correcciones en la rama de tu PR hasta que termine la revisión. Evita subir datasets duplicados, binarios de compilación o vídeos de gran tamaño.
 
 ## Prerrequisitos
 
-### 1) Instalar Visual Studio Code (VS Code)
-Descárgalo desde la web oficial e instálalo para tu sistema operativo.
+- [Visual Studio Code](https://code.visualstudio.com/download).
+- [Python 3](https://www.python.org/downloads/). Comprueba que `python3` funciona en la terminal.
+- [Tutorial oficial de VS Code y Python](https://code.visualstudio.com/docs/python/python-tutorial), que explica la configuración de Python, los entornos virtuales y la ejecución de programas.
 
-### 2) Instalar Python 3
-Instala Python desde la web oficial (recomendado). Asegúrate de que `python3` funciona en terminal.
-
-### 3) Tutorial recomendado (VS Code + Python)
-Sigue el tutorial oficial de VS Code para configurar Python (incluye extensión, venv y ejecución).
-
-VS Code (descarga oficial): https://code.visualstudio.com/download
-Python (descarga oficial):  https://www.python.org/downloads/
-Tutorial oficial VS Code + Python: https://code.visualstudio.com/docs/python/python-tutorial
+Para la actividad de telemetría, sigue el runbook B0.3 de tu promoción. El archivo `requirements.txt` y las [plantillas compartidas](shared/templates/) se mantienen en la raíz.

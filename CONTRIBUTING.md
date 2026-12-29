@@ -1,16 +1,26 @@
-# Contributing — Curso S-ART
+# Entregas y contribuciones
 
-## Ramas
-- feature/<nombre>-<tema>
-- docs/<tema>
-- fix/<tema>
+Cada alumno trabaja desde su fork y abre una PR hacia la rama `master` de este repositorio. Usa las instrucciones y los materiales de tu promoción.
 
-## Pull Requests
-Incluye:
-- Resumen (2–5 líneas)
-- Cómo se prueba (comandos)
-- Evidencia (si aplica)
+## Organización de las entregas
 
-## Reglas
-- Prohibido commitear en main
-- No subir archivos grandes
+```text
+25-26/
+  B0/submissions/<usuario>/<actividad>/
+  B1/submissions/<usuario>/<actividad>/
+26-27/
+  B0/submissions/<usuario>/<actividad>/
+  B1/submissions/<usuario>/<actividad>/
+```
+
+Por ejemplo, para B0.1 de la promoción 2026–2027, guarda los documentos en `26-27/B0/submissions/<usuario>/B0.1/`. Utiliza un identificador de usuario consistente en todas las entregas. Si ya tienes una carpeta integrada, conserva su nombre.
+
+Los materiales comunes del bloque permanecen en `docs/`, `data/` o `src/`, según corresponda. Si necesitas modificar un programa como parte de una actividad, guarda una copia dentro de tu entrega y conserva el original. Si detectas un error en los materiales del curso, comunícalo por separado.
+
+## Ramas y pull requests
+
+Crea una rama por actividad, por ejemplo `feature/26-27-usuario-b01`. Para correcciones de materiales por parte del equipo docente, se pueden usar ramas `docs/<tema>` o `fix/<tema>`.
+
+En el título de la PR indica promoción, actividad y usuario. Completa la plantilla con un resumen de lo que entregas, los pasos para reproducir tu trabajo y las evidencias correspondientes. Solicita una revisión al equipo docente. Si te piden cambios, haz los commits en la misma rama y responde a los comentarios de revisión.
+
+El equipo docente integra las entregas tras revisarlas. Evita trabajar directamente en `master` y subir archivos grandes que no sean necesarios. Las PR conservan el registro de entregas y revisiones para el siguiente equipo docente.
