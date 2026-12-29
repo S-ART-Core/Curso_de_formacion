@@ -1,0 +1,39 @@
+* Capitulo 14 - Amplificador no inversor (G=+3) e inversor (G=-2) con alimentacion unica 3.3 V
+.subckt OPAMP_RRIO inp inn out vdd vss
+B_ol out vss V = 0.05 + 3.20 / (1 + exp(-1e5 * (v(inp) - v(inn)) / 0.8))
+.ends
+
+V_dd vdd 0 DC 3.3
+V_mid vmid 0 DC 1.65
+
+* --- Circuito 1 (DC sweep): lazo abierto vs no inversor G=+3 ---
+V_dc_in vin_dc vmid DC 0
+X_ol vin_dc vmid vout_ol vdd 0 OPAMP_RRIO
+
+X_ni_dc vin_dc vn_dc vout_ni_dc vdd 0 OPAMP_RRIO
+R1_dc vn_dc vmid 10k
+R2_dc vout_ni_dc vn_dc 20k
+
+* --- Circuito 2 (Transitorio 1 kHz, amplitud 0.30 V alrededor de 1.65 V) ---
+V_ac vin_ac vmid SIN(0 0.30 1k)
+
+* No inversor G = 1 + 20k/10k = +3 -> amplitud salida 0.90 V
+X_ni vin_ac vn_ni vout_ni vdd 0 OPAMP_RRIO
+R1_ni vn_ni vmid 10k
+R2_ni vout_ni vn_ni 20k
+
+* Inversor G = -20k/10k = -2 -> amplitud salida 0.60 V invertida
+X_inv vmid vn_inv vout_inv vdd 0 OPAMP_RRIO
+R1_inv vin_ac vn_inv 10k
+R2_inv vout_inv vn_inv 20k
+
+.control
+set wr_vecnames
+set wr_singlescale
+dc V_dc_in -0.8 0.8 0.005
+wrdata opamp_dc.txt v(vout_ol) v(vout_ni_dc)
+tran 10u 2m
+wrdata opamp_tran.txt v(vin_ac) v(vout_ni) v(vout_inv)
+quit
+.endc
+.end

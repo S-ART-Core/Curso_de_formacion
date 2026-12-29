@@ -1,0 +1,13 @@
+* ELEC01.07 - Filtro diagnostico real SolarSense: R40 = 1.0 kOhm, C42 = 100 nF (fc = 1591.55 Hz)
+Vin in 0 AC 1
+R40 in out 1k
+C42 out 0 100n
+.ac dec 50 10 100k
+.control
+run
+meas ac mag_fc find vdb(out) at=1591.55
+meas ac mag_10k find vdb(out) at=10k
+print mag_fc mag_10k
+quit
+.endc
+.end

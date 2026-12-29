@@ -1,0 +1,22 @@
+* Capitulo 15 - Flanco de subida libre I2C open-drain para medir tr intrinseco (30%-70%)
+V_dd vdd 0 DC 3.3
+V_drv drv 0 PULSE(3.3 0 0.2u 15n 15n 8u 10u)
+
+R_pA vdd bus_4k7 4.7k
+C_bA bus_4k7 0 70p
+M_A bus_4k7 drv 0 0 NMOS_OD
+
+R_pB vdd bus_22k 22k
+C_bB bus_22k 0 70p
+M_B bus_22k drv 0 0 NMOS_OD
+
+.model NMOS_OD NMOS(LEVEL=1 VTO=1.0 KP=8.0 RD=0.5 RS=0.5)
+
+.control
+set wr_vecnames
+set wr_singlescale
+tran 5n 6.0u
+wrdata i2c_step.txt v(bus_4k7) v(bus_22k)
+quit
+.endc
+.end

@@ -1,0 +1,7 @@
+{
+  "simulator": "ngspice-47",
+  "noninv_peak_V": 0.8998,
+  "inv_peak_V": 0.5999,
+  "noninv_gain_measured": 2.9994,
+  "inv_gain_measured": -1.9996
+}

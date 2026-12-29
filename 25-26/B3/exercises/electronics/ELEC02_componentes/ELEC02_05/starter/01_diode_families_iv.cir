@@ -1,0 +1,26 @@
+* Capitulo 13 - Barrido DC comparativo: Schottky, Silicio (1N4148) y LED rojo
+V_sweep vin 0 DC 0
+
+R_sch vin n_sch 10
+D_sch n_sch 0 D_SCHOTTKY
+.model D_SCHOTTKY D(IS=2e-6 N=1.08 RS=0.25)
+
+R_si vin n_si 10
+D_si n_si 0 D_SI
+.model D_SI D(IS=2.5e-9 N=1.75 RS=0.6)
+
+R_led vin n_led 10
+D_led n_led 0 D_LED_RED
+.model D_LED_RED D(IS=1e-22 N=1.8 RS=2.0)
+
+.control
+set wr_vecnames
+set wr_singlescale
+dc V_sweep 0 2.6 0.01
+let i_sch = (v(vin) - v(n_sch)) / 10
+let i_si  = (v(vin) - v(n_si)) / 10
+let i_led = (v(vin) - v(n_led)) / 10
+wrdata diode_iv.txt v(n_sch) i_sch v(n_si) i_si v(n_led) i_led
+quit
+.endc
+.end

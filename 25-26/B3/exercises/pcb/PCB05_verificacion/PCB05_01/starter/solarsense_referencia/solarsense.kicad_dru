@@ -1,0 +1,114 @@
+(version 1)
+
+# SolarSense H5.3 (PDRS Rev 1.1) — PCBWay Standard PCB Design Rules Specification
+# KiCad 10.0.8 native custom rules. Precedence: later matching rules override earlier rules.
+# All dimensions carry explicit 'mm' units.
+
+# R01: Routing via geometry (PCBWay >= 0.15 mm annular ring; 0.65/0.30 nominal -> 0.175 mm, 0.60/0.30 min -> 0.150 mm)
+(rule "R01_via_geometry"
+  (condition "A.Type == 'Via'")
+  (constraint via_diameter (min 0.60mm) (opt 0.65mm))
+  (constraint hole_size (min 0.30mm) (max 0.35mm))
+  (constraint annular_width (min 0.15mm))
+)
+
+# R02: Component drilled PTH hole-to-hole spacing (0.45 mm edge-to-edge target)
+(rule "R02_component_hole_to_hole"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Pad_Type == 'Through-hole'")
+  (constraint hole_to_hole (min 0.45mm))
+)
+
+# R03: Prohibit via-in-SMD-pad (unfilled standard vias; catches same-net solder wicking)
+(rule "R03_no_via_in_smd_pad"
+  (condition "(A.Type == 'Via' && B.Type == 'Pad' && B.Pad_Type == 'SMD') || (B.Type == 'Via' && A.Type == 'Pad' && A.Pad_Type == 'SMD')")
+  (constraint physical_hole_clearance (min 0.20mm))
+)
+
+# R04: DFA courtyard-to-courtyard minimum clearance
+(rule "R04_dfa_courtyard_clearance"
+  (constraint courtyard_clearance (min 0.10mm))
+)
+
+# R05: POWER and GND trace width (0.40 mm nominal, 0.25 mm min localized neckdown) and pad-zone spoke width
+(rule "R05_power_gnd_width"
+  (condition "A.hasNetclass('POWER') || A.hasNetclass('GND')")
+  (constraint track_width (min 0.25mm) (opt 0.40mm))
+  (constraint connection_width (min 0.25mm))
+)
+
+# R06: POWER lateral clearance (0.25 mm)
+(rule "R06_power_clearance"
+  (condition "A.hasNetclass('POWER') || B.hasNetclass('POWER')")
+  (constraint clearance (min 0.25mm))
+)
+
+# R07: ANALOG lateral clearance (0.30 mm) and track width (0.20 mm min, 0.25 mm opt)
+(rule "R07_analog_rules"
+  (condition "A.hasNetclass('ANALOG') || B.hasNetclass('ANALOG')")
+  (constraint clearance (min 0.30mm))
+)
+
+(rule "R07b_analog_width"
+  (condition "A.hasNetclass('ANALOG')")
+  (constraint track_width (min 0.20mm) (opt 0.25mm))
+)
+
+# R08: VREF (VM_RAW / VM_BUF) width (0.20 mm pad-escape neckdown, 0.30 mm nominal) and clearance (0.30 mm; see EX-02)
+(rule "R08_vref_width"
+  (condition "A.hasNetclass('VREF')")
+  (constraint track_width (min 0.20mm) (opt 0.30mm))
+)
+
+(rule "R08b_vref_clearance"
+  (condition "A.hasNetclass('VREF') || B.hasNetclass('VREF')")
+  (constraint clearance (min 0.30mm))
+)
+
+# R09: High-impedance SUM1..SUM4 width (0.20 mm min/opt, 0.25 mm max) and lateral clearance (0.30 mm)
+(rule "R09_sum_width"
+  (condition "A.hasNetclass('SUM')")
+  (constraint track_width (min 0.20mm) (opt 0.20mm) (max 0.25mm))
+)
+
+(rule "R09b_sum_clearance"
+  (condition "A.hasNetclass('SUM') || B.hasNetclass('SUM')")
+  (constraint clearance (min 0.30mm))
+)
+
+# R10: Stricter lateral isolation between SUM1..SUM4 and DIGITAL aggressors (SDA/SCL/GP6)
+(rule "R10_sum_to_digital"
+  (condition "(A.hasNetclass('SUM') && B.hasNetclass('DIGITAL')) || (B.hasNetclass('SUM') && A.hasNetclass('DIGITAL'))")
+  (constraint clearance (min 0.50mm))
+)
+
+# R11: SUM1..SUM4 clearance to copper zones (leakage and parasitic capacitance control)
+(rule "R11_sum_to_zone"
+  (condition "(A.hasNetclass('SUM') && B.Type == 'Zone') || (B.hasNetclass('SUM') && A.Type == 'Zone')")
+  (constraint clearance (min 0.50mm))
+)
+
+# EX-01: Narrow footprint-intrinsic pad-to-pad exception ONLY within U1, U2 (0.65 mm TSSOP-14 -> 0.25 mm gap),
+# U3 (0.50 mm TSSOP-10 -> 0.20 mm gap), and D1 (Vishay 80136 Rev 1.4 pad 7 to pads 1/3/4/6 -> 0.235 mm gap).
+# Never relaxes tracks, vias, zones, passive footprints, or inter-package clearances.
+(rule "EX01_intrinsic_ic_pad_pair"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && (A.memberOfFootprint('U1') || A.memberOfFootprint('U2') || A.memberOfFootprint('U3') || A.memberOfFootprint('D1'))")
+  (constraint clearance (min 0.20mm))
+)
+
+# EX-02: Narrow track-to-pad escape exception ONLY at U3 (ADS1115 TSSOP-10, 0.50 mm pitch, 0.30 mm pad width).
+# At 0.50 mm pitch, a 0.20-0.25 mm track exiting pad center is 0.225-0.250 mm from adjacent U3 pads (< 0.30 mm ANALOG
+# / 0.25 mm POWER). U3 carries no SUM nets; this exception never relaxes SUM or any non-U3 track-to-pad/track pair.
+# PDRS Rev 1.1 (H5.3): Tightened EX02 explicitly excludes SUM on either object AND restricts the track
+# exclusively to actual U3 (ADS1115) pin nets (rejects foreign SUM and unrelated non-U3 tracks near U3).
+(rule "EX02_U3_0p5mm_pad_escape"
+  (condition "!A.hasNetclass('SUM') && !B.hasNetclass('SUM') && ((A.Type == 'Track' && (A.NetName == '/VOUT1' || A.NetName == '/VOUT2' || A.NetName == '/VOUT3' || A.NetName == '/VOUT4' || A.NetName == '+3V3' || A.NetName == 'GND' || A.NetName == '/SDA' || A.NetName == '/SCL' || A.NetName == '/GP6_ALERT_OPTIONAL') && B.Type == 'Pad' && B.memberOfFootprint('U3')) || (B.Type == 'Track' && (B.NetName == '/VOUT1' || B.NetName == '/VOUT2' || B.NetName == '/VOUT3' || B.NetName == '/VOUT4' || B.NetName == '+3V3' || B.NetName == 'GND' || B.NetName == '/SDA' || B.NetName == '/SCL' || B.NetName == '/GP6_ALERT_OPTIONAL') && A.Type == 'Pad' && A.memberOfFootprint('U3')))")
+  (constraint clearance (min 0.20mm))
+)
+
+# EX-03 (SolarSense): Narrow footprint-intrinsic pad-to-pad & pad-escape exception ONLY for U4 (LSM6DSOTR LGA-14L,
+# 0.50 mm pitch, 0.35 mm pad width -> 0.15 mm pad-to-pad gap, >= PCBWay 0.15 mm standard capability).
+# Explicitly excludes SUM nets on either object and restricts strictly to U4 own pads and non-SUM nets.
+(rule "EX03_U4_LGA14_0p5mm_pad_pair_and_escape"
+  (condition "!A.hasNetclass('SUM') && !B.hasNetclass('SUM') && ((A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && A.memberOfFootprint('U4')) || (A.Type == 'Track' && (A.NetName == '+3V3' || A.NetName == 'GND' || A.NetName == '/SDA' || A.NetName == '/SCL' || A.NetName == '/IMU_INT1') && B.Type == 'Pad' && B.memberOfFootprint('U4')) || (B.Type == 'Track' && (B.NetName == '+3V3' || B.NetName == 'GND' || B.NetName == '/SDA' || B.NetName == '/SCL' || B.NetName == '/IMU_INT1') && A.Type == 'Pad' && A.memberOfFootprint('U4')))")
+  (constraint clearance (min 0.15mm))
+)

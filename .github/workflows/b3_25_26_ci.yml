@@ -1,0 +1,57 @@
+name: B3 (25-26) Validation
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - '25-26/B3/**'
+      - '.github/workflows/b3_25_26_ci.yml'
+  push:
+    branches: [master]
+    paths:
+      - '25-26/B3/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate_b3_25_26:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install build and simulation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc cmake ninja-build ngspice
+
+      - name: Validate delivery-path checker unit tests
+        run: python3 -m unittest discover -s 25-26/B3/tools -p 'test_*.py' -v
+
+      - name: Build and test P01, P02 (HOST), P03 (HOST) and P04
+        working-directory: 25-26
+        run: |
+          for proj in P01_programacion_c P02_firmware_embebido P03_firmware_freertos P04_solarsense_integracion; do
+            cmake -S "B3/projects/$proj" -B "/tmp/ci_$proj" -G Ninja
+            cmake --build "/tmp/ci_$proj"
+            ctest --test-dir "/tmp/ci_$proj" --output-on-failure
+          done
+
+      - name: Check personal submission paths and affected projects
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 25-26/B3/tools/check_student_pr.py --base "$BASE_SHA"
+
+      - name: Verify SPICE simulations
+        working-directory: 25-26
+        run: |
+          mkdir -p /tmp/ci_spice
+          cd /tmp/ci_spice
+          for cir in "$GITHUB_WORKSPACE"/25-26/B3/simulations/ch*/*.cir; do
+            ngspice -b "$cir" >/dev/null
+          done

@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "SolarSense_H4")(type "KiCad")(uri "${KIPRJMOD}/SolarSense_H4_2.pretty")(options "")(descr "H4.2 Vishay K857PE footprint derived from 80136 Rev 1.4; placement review only"))
+)

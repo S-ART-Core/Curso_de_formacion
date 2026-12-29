@@ -1,0 +1,8 @@
+"Refs","Value","Footprint","Qty","DNP"
+"C1","220nF","Capacitor_SMD:C_0603_1608Metric","1",""
+"D1","LED_Verde","LED_SMD:LED_0603_1608Metric","1",""
+"J1","+3V3/GND","Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical","1",""
+"R1","240","Resistor_SMD:R_0603_1608Metric","1",""
+"R2","10k","Resistor_SMD:R_0603_1608Metric","1",""
+"R3","10k","Resistor_SMD:R_0603_1608Metric","1",""
+"TP1","VREF_FILT","TestPoint:TestPoint_Pad_D1.5mm","1",""
