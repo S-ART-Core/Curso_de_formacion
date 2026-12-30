@@ -1,10 +1,13 @@
-# Caso integrador BSW-01 — Software de arranque *bare-metal* y telecomandos `TC(6,2)` / `TC(6,9)`
+# Software de arranque y telecomandos (BSW-01)
 
-## Objetivos de aprendizaje
-- Integrar `isocheck` y `tc_queue` en una arquitectura *bare-metal* sin RTOS compuesta por un lazo principal (`Main Task`) y una rutina de sincronización periódica cada $20\,\mathrm{ms}$ (`Sync Task`).
-- Validar rangos de direcciones, tamaños de carga/comprobación, desbordamientos aritméticos y sumas de verificación ISO antes de leer o escribir memoria simulada.
+En este caso trabajaremos con los telecomandos `TC(6,2)` y `TC(6,9)`. Integra `isocheck` y `tc_queue` en el software *bare-metal*, formado por un lazo principal (`Main Task`) y una rutina de sincronización (`Sync Task`) que se ejecuta cada $20\,\mathrm{ms}$.
+
+Antes de leer o escribir en la memoria simulada, comprueba los rangos de direcciones, los tamaños de las cargas y de las comprobaciones, los posibles desbordamientos aritméticos y las sumas de verificación ISO.
 
 ## Compilación y ejecución
+
+Desde la carpeta oficial `EMB03_bsw/` puedes ejecutar los casos de prueba de referencia:
+
 ```bash
 gcc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined \
   -I../../../common_contracts/flight_utils \

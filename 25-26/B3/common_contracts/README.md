@@ -1,5 +1,7 @@
 # Módulos comunes
 
-Aquí se encuentran las interfaces y las implementaciones de referencia que se reutilizan entre proyectos. Los archivos `.h` definen los contratos oficiales; no los modifiques al entregar una actividad.
+En esta carpeta están las interfaces y las implementaciones de referencia que utilizaremos en varios proyectos. Las cabeceras `.h` definen los contratos que debes respetar al escribir tus propias funciones.
 
-En P01, desarrolla tu propia implementación en `students/Nombre_Apellidos/projects/P01_programacion_c/src/`. Las implementaciones de referencia de `common_contracts/p01_core/` sirven para ejecutar y verificar los ejemplos oficiales. Los proyectos posteriores utilizan tu implementación de P01 cuando está disponible en tu carpeta personal. Las pruebas funcionales y la revisión docente deben comprobar tu trabajo.
+En P01, desarrolla tu biblioteca en `students/Nombre_Apellidos/projects/P01_programacion_c/src/` (ruta relativa a B3). Las implementaciones de `common_contracts/p01_core/` permiten ejecutar las pruebas y los ejemplos oficiales. Cuando trabajes en P02, P03 y P04 desde tu carpeta personal, se reutilizará tu propia implementación de P01. Comprueba su funcionamiento con las pruebas y presenta tu código para la revisión del profesor.
+
+Conserva las cabeceras oficiales sin modificaciones.

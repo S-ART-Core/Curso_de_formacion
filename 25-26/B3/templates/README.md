@@ -4,4 +4,4 @@
 - [Progreso](progreso.md): actividades, PR y siguientes pasos.
 - [Memoria de actividad](memoria.md): procedimiento, resultados y evidencias.
 
-Copia la plantilla correspondiente en tu carpeta personal. Las instrucciones del enunciado prevalecen sobre estas plantillas.
+Copia en tu carpeta la plantilla que necesites. Si una actividad exige otros datos o un formato concreto, sigue las instrucciones de su enunciado.

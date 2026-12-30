@@ -4,10 +4,10 @@ Identificador de carpeta:
 
 ## Actividades y proyectos
 
-Indica dónde se encuentran tus ejercicios y proyectos y cómo se pueden reproducir cuando haya instrucciones comunes.
+Indica dónde se encuentran tus ejercicios y proyectos. Si comparten pasos para compilarlos o ejecutarlos, explícalos aquí.
 
 ## Entorno
 
-Indica las herramientas y versiones que has utilizado, así como cualquier requisito necesario para ejecutar tu trabajo.
+Anota las herramientas y versiones que has utilizado y qué necesita instalar otra persona para poder ejecutar tu trabajo.
 
-Consulta el archivo `progress.md` de tu carpeta personal.
+Mantén actualizado el archivo `progress.md` para que el profesor pueda seguir tu trabajo.

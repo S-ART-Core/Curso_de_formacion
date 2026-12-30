@@ -4,4 +4,4 @@
 | --- | --- | --- | --- |
 | | | | |
 
-Utiliza estados como en preparación, en revisión o con cambios solicitados. La aceptación se acredita en la revisión de la PR. No incluyas calificaciones privadas.
+Actualiza la tabla conforme avances. Puedes distinguir entre las actividades que estás preparando, las que están en revisión y las que debes corregir. Consulta la revisión de cada PR para comprobar si se ha aceptado la entrega. Guarda las calificaciones privadas fuera del repositorio.

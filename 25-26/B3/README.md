@@ -1,22 +1,22 @@
 # B3 · Programación de sistemas aeroespaciales
 
-En este bloque aprenderás programación en C11, firmware para microcontroladores (Raspberry Pi Pico / RP2040), sistemas operativos de tiempo real con FreeRTOS, electrónica analógica y digital, simulación con ngspice y diseño de placas de circuito impreso en KiCad. El proyecto integrador es **SolarSense**, un demostrador terrestre de sensor solar que enlaza los proyectos acumulativos `P01`–`P04`.
+En este bloque estudiaremos programación en C11, microcontroladores (Raspberry Pi Pico / RP2040) y sistemas operativos de tiempo real con FreeRTOS. Más adelante trabajaremos con electrónica analógica y digital, simularemos circuitos con ngspice y diseñaremos placas de circuito impreso en KiCad. A lo largo de los cuatro proyectos (`P01`–`P04`) iremos desarrollando **SolarSense**, un demostrador terrestre de sensor solar.
 
-- **Manual completo del curso (PDF):** [**`docs/curso.pdf`**](docs/curso.pdf)
-- **Cronograma orientativo (20 semanas, 232 h netas de Núcleo):** [`docs/cronograma.md`](docs/cronograma.md)
-- **Guía del estudiante y entorno de trabajo:** [`docs/guia_del_estudiante.md`](docs/guia_del_estudiante.md)
-- **Guía de entregas y validación de rutas:** [`docs/guia_de_entregas.md`](docs/guia_de_entregas.md)
-- **Guías de instalación:** [`docs/instalacion_c.md`](docs/instalacion_c.md) y [`docs/instalacion_pico_freertos.md`](docs/instalacion_pico_freertos.md)
+Para empezar, descarga el [manual del curso (PDF)](docs/curso.pdf) y sigue la [guía del estudiante](docs/guia_del_estudiante.md). Puedes organizar tu trabajo con el [cronograma de 20 semanas](docs/cronograma.md), que estima 232 horas para las actividades de Núcleo.
 
-## Estructura del bloque (`25-26/B3/`)
+- [Guía de entregas](docs/guia_de_entregas.md)
+- [Instalación de las herramientas de C](docs/instalacion_c.md)
+- [Instalación de Pico SDK y FreeRTOS](docs/instalacion_pico_freertos.md)
 
-- [`examples/`](examples/README.md): ejemplos ejecutables completos en C11, Pico SDK, FreeRTOS y drivers SolarSense.
-- [`exercises/`](exercises/software/README.md): enunciados, archivos de partida (`starter/`) y comprobaciones (`software/`, `electronics/`, `pcb/`, `integration/`, `hardware/`).
-- [`projects/`](projects/README.md): proyectos acumulativos `P01`–`P04` compilables desde tu carpeta personal.
-- [`common_contracts/`](common_contracts/README.md): cabeceras y contratos portables reutilizados entre proyectos.
-- [`simulations/`](simulations/README.md): circuitos SPICE reproducibles con `ngspice-47`.
-- [`students/`](students/README.md): entregas personales bajo `25-26/B3/students/Nombre_Apellidos/`.
-- [`templates/`](templates/README.md) y [`tools/`](tools/README.md): plantillas y validador `check_delivery_paths.py`.
-- [`evaluation/`](evaluation/README.md): criterios de revisión técnica.
+## Archivos del curso
 
-Directorio de trabajo estándar: `Curso_de_formacion/25-26/` (desde ahí todas las rutas `B3/...` del manual resuelven directamente).
+- [examples/](examples/README.md): ejemplos en C11, Pico SDK, FreeRTOS y drivers de SolarSense.
+- [exercises/](exercises/software/README.md): actividades, archivos de partida (`starter/`) y comprobaciones de software, electrónica, PCB, integración y hardware.
+- [projects/](projects/README.md): los proyectos `P01`–`P04`, que podrás compilar desde tu carpeta personal.
+- [common_contracts/](common_contracts/README.md): cabeceras y módulos portables que se reutilizan en los proyectos.
+- [simulations/](simulations/README.md): circuitos para simular con `ngspice-47`.
+- [students/](students/README.md): entregas de cada estudiante en `25-26/B3/students/Nombre_Apellidos/`.
+- [templates/](templates/README.md) y [tools/](tools/README.md): plantillas y validador de rutas `check_delivery_paths.py`.
+- [evaluation/](evaluation/README.md): criterios de revisión de las entregas.
+
+Trabaja desde `Curso_de_formacion/25-26/` para poder utilizar directamente las rutas `B3/...` del libro.

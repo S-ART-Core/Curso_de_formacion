@@ -1,10 +1,12 @@
-# Acta experimental de puesta en marcha (`INT02.03` — Ampliación física en laboratorio)
+# Registro de puesta en marcha de SolarSense (INT02.03)
 
-- **Número de serie de PCB SolarSense:**
+Rellena este registro si realizas la actividad de Ampliación en el laboratorio. Anota los valores que midas y el resultado de cada prueba; marca como `NO EJECUTADA` cualquier prueba que no hayas realizado.
+
+- **Número de serie de la PCB:**
 - **Variante de ensamblado:** Variante A (`RINJ1..4` `DNP`) / Variante B (`RINJ1..4` pobladas)
-- **Instrumentación calibrada empleada:** (fuente limitada, multímetro, osciloscopio)
+- **Instrumentos calibrados utilizados:** (fuente con límite de corriente, multímetro, osciloscopio)
 
-| Prueba | Criterio de aceptación | Valor medido | Dictamen (`PASA`/`DETENER`/`NO EJECUTADA`) |
+| Prueba | Criterio de aceptación | Valor medido | Resultado (`PASA`/`DETENER`/`NO EJECUTADA`) |
 |---|---|---|---|
 | PM-01 | $R(\texttt{TP\_3V3},\,\texttt{TP\_GND1}) > 10\,\mathrm{k\Omega}$ | | |
 | PM-02 | Consumo en reposo sin Pico $< 5{,}0\,\mathrm{mA}$ (presupuesto calculado $3{,}18\,\mathrm{mA}$) | | |

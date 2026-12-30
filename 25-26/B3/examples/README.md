@@ -1,5 +1,5 @@
 # Ejemplos
 
-Aquí se incorporarán los ejemplos ejecutables que acompañan al libro: C11, Pico SDK y FreeRTOS. Sirven para entender una construcción del lenguaje o una API antes de resolver los ejercicios.
+Antes de resolver los ejercicios del libro, puedes probar los ejemplos de C11, Pico SDK, FreeRTOS y SolarSense. Están organizados por capítulos y permiten estudiar el lenguaje y las funciones de las bibliotecas mediante programas concretos.
 
-Los archivos de la edición vigente se añadirán tras comprobar su correspondencia con los listados del libro y su compilación. Las soluciones de las entregas obligatorias y los materiales internos de revisión se mantienen separados.
+Estos archivos acompañan a los listados del manual. Las soluciones de las entregas obligatorias y los materiales internos de revisión se conservan por separado.

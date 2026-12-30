@@ -1,6 +1,6 @@
 # Promoción 2025–2026
 
-Materiales y entregas de la promoción 2025–2026, conservados como referencia de su recorrido formativo.
+En esta carpeta encontrarás los materiales y las entregas de la promoción 2025–2026.
 
 - [B0 · Fundamentos y herramientas](B0/README.md)
 - [B1 · Introducción a la mecánica orbital](B1/README.md)
