@@ -1,25 +1,25 @@
-# Incorporación del material del curso
+# Actualización de los materiales del curso
 
-Este documento es para el equipo docente. La estructura de B3 está preparada para recibir el material de la edición aprobada de *Programación de sistemas aeroespaciales*.
+Esta guía reúne las comprobaciones que debe realizar el equipo docente cuando actualice el libro *Programación de sistemas aeroespaciales* o los recursos de B3.
 
-## Archivos que se incorporarán
+## Archivos de cada edición
 
-| Origen en el proyecto de edición | Destino dentro de 25-26/B3 | Comprobación antes de publicar |
+| Origen en el proyecto de edición | Destino dentro de 25-26/B3 | Qué comprobar antes de publicar |
 | --- | --- | --- |
 | PDF definitivo | `docs/curso.pdf` | Revisión editorial, referencias, figuras, derechos de publicación y enlaces. |
 | B3/docs/ | `docs/` | Guías de instalación, comandos, versiones y rutas. |
 | B3/examples/ | `examples/` | Correspondencia con el libro y compilación de ejemplos. |
-| B3/exercises/ | `exercises/` | Identificadores, enunciados, archivos de partida y checks oficiales. |
+| B3/exercises/ | `exercises/` | Identificadores, enunciados, archivos de partida y pruebas oficiales. |
 | B3/projects/ | `projects/` | Contratos P01–P04 y separación entre plantillas y soluciones. |
 | B3/common_contracts/ | `common_contracts/` | Coherencia de interfaces y reutilización. |
 | B3/simulations/ y recursos CAD | `simulations/` y las rutas de actividad correspondientes | Simulaciones reproducibles y archivos de KiCad que correspondan a cada enunciado. |
-| B3/templates/ y B3/tools/ | `templates/` y `tools/` | Reconciliar las plantillas y comprobar los scripts. |
+| B3/templates/ y B3/tools/ | `templates/` y `tools/` | Correspondencia de las plantillas con las entregas y funcionamiento de los scripts. |
 | Workflows de B3 | `.github/workflows/` en la raíz del repositorio | Adaptar rutas a la promoción 25-26, permisos mínimos, pruebas positivas y negativas. |
 
-Exporta el directorio B3 vigente desde el proyecto de edición después de la revisión. No utilices paquetes históricos de revisión como sustitutos de esa versión: pueden contener implementaciones superadas, pruebas incompletas, material universitario con derechos sin aclarar o soluciones internas.
+Tras revisar una nueva edición, exporta el directorio B3 correspondiente. Utiliza los archivos de esa versión; los paquetes de trabajo de revisiones anteriores pueden contener código desactualizado, pruebas incompletas, material con derechos sin aclarar o soluciones reservadas al profesorado.
 
-Antes de publicar una actividad, comprueba que existe su archivo de partida y un método de evaluación real. Excluye binarios, cachés, secretos, toolchains instalados, soluciones docentes reservadas y datos privados. No incorpores los PDF universitarios originales al repositorio público sin comprobar autorización; se publicarán los enunciados adaptados y los recursos que corresponda utilizar.
+Antes de publicar una actividad, comprueba que dispone de los archivos de partida y de un método de evaluación. Excluye binarios, cachés, secretos, herramientas instaladas, soluciones reservadas al profesorado y datos privados. Publica los enunciados adaptados y los recursos pertinentes. Si se quiere incluir algún PDF universitario original, comprueba antes que su publicación está autorizada.
 
-El libro emplea rutas relativas a `B3/`. Desde `Curso_de_formacion/25-26`, esas rutas apuntan al destino correcto; la revisión final debe comprobar los ejemplos que usen otras rutas.
+El libro emplea rutas relativas a `B3/`. Al revisar los ejemplos, comprueba que sus rutas funcionen desde `Curso_de_formacion/25-26` o desde el directorio que indique el ejercicio.
 
-No se publicarán resultados de pruebas de hardware que no se hayan ejecutado. SolarSense se mantiene como nombre público del instrumento, sin identificadores internos de revisión en el material del estudiante.
+Publica resultados de hardware únicamente cuando se hayan realizado los ensayos. Utiliza el nombre SolarSense en todos los recursos del curso; los identificadores internos de revisión quedan reservados al trabajo de desarrollo.

@@ -1,7 +1,7 @@
 # Ejercicios de software
 
-El trabajo de programación se organiza por los identificadores de actividad del libro: fundamentos de C, arquitectura embebida, tiempo real y casos de estudio de software de vuelo. Cada actividad contará con su enunciado, material de partida y comprobaciones aplicables.
+Encontrarás las actividades ordenadas por sus identificadores en el libro. Empezaremos con los fundamentos de C y seguiremos con la arquitectura de los sistemas embebidos y los sistemas de tiempo real.
 
-Cuando se publiquen las actividades, conserva su ruta relativa dentro de la carpeta personal. No modifiques los archivos oficiales para presentar una solución.
+Utiliza el enunciado, los archivos de partida y las comprobaciones correspondientes a cada ejercicio. Conserva su ruta relativa cuando copies el material a tu carpeta personal y deja los archivos oficiales sin modificaciones.
 
-Las prácticas de Euclid/NISP y ASIM/MXGS se integrarán en las unidades correspondientes del curso; se utilizará FreeRTOS donde corresponda al estudio de concurrencia y se mantendrá el firmware bare-metal cuando el ejercicio lo requiera.
+Trabajaremos también con dos casos de software de vuelo: Euclid/NISP y ASIM/MXGS. En el primero estudiaremos el firmware *bare-metal* y en el segundo la concurrencia con FreeRTOS, según los requisitos de cada actividad.

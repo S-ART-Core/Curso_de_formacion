@@ -1,6 +1,6 @@
 # Curso de formación de S-ART
 
-Repositorio del curso de formación práctica de nuevos miembros de S-ART. Cada promoción tiene su propia estructura de bloques, materiales y entregas, de manera que se pueda actualizar el programa sin alterar el trabajo de promociones anteriores.
+Aquí encontrarás los materiales de formación de S-ART y las entregas de cada promoción. Las organizamos por separado para poder actualizar los bloques del curso y conservar el trabajo de los alumnos de años anteriores.
 
 ## Promociones
 
@@ -15,7 +15,7 @@ Si perteneces a la promoción 2026–2027, empieza por su [Bloque 0](26-27/B0/RE
 
 Trabaja en tu fork y presenta cada actividad mediante una pull request (PR) dirigida a `master`. Guarda los archivos dentro de la carpeta que corresponda a tu promoción, bloque y actividad. B3 tiene su propia guía de entregas ([25-26](25-26/B3/docs/guia_de_entregas.md) / [26-27](26-27/B3/docs/guia_de_entregas.md)), con una única carpeta por estudiante. Consulta las [instrucciones de contribución](CONTRIBUTING.md) y la [plantilla de PR](shared/templates/pr_template.md).
 
-Los profesores revisan las entregas en el mismo repositorio. Mantén las correcciones en la rama de tu PR hasta que termine la revisión. Evita subir datasets duplicados, binarios de compilación o vídeos de gran tamaño.
+Los profesores revisan las entregas en el mismo repositorio. Mantén las correcciones en la rama de tu PR hasta que termine la revisión. Evita subir conjuntos de datos duplicados, binarios de compilación o vídeos de gran tamaño.
 
 ## Prerrequisitos
 
@@ -23,4 +23,4 @@ Los profesores revisan las entregas en el mismo repositorio. Mantén las correcc
 - [Python 3](https://www.python.org/downloads/). Comprueba que `python3` funciona en la terminal.
 - [Tutorial oficial de VS Code y Python](https://code.visualstudio.com/docs/python/python-tutorial), que explica la configuración de Python, los entornos virtuales y la ejecución de programas.
 
-Para la actividad de telemetría, sigue el runbook B0.3 de tu promoción. El archivo `requirements.txt` y las [plantillas compartidas](shared/templates/) se mantienen en la raíz.
+Para la actividad de telemetría, sigue la guía de B0.3 de tu promoción. El archivo `requirements.txt` y las [plantillas compartidas](shared/templates/) se mantienen en la raíz.

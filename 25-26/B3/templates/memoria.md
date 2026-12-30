@@ -4,11 +4,11 @@ Identificador:
 
 ## Requisitos
 
-Indica los requisitos que se deben comprobar según el enunciado.
+Enumera los requisitos que comprobarás según el enunciado.
 
 ## Procedimiento
 
-Describe las decisiones de diseño y los pasos de cálculo, compilación, simulación o medición.
+Explica por qué has elegido tu diseño y los pasos que has seguido para calcular, compilar, simular o medir.
 
 ## Resultados
 
@@ -16,7 +16,7 @@ Describe las decisiones de diseño y los pasos de cálculo, compilación, simula
 | --- | --- | --- | --- |
 | | | | |
 
-Distingue los resultados analíticos, simulados, ejecutados en anfitrión, compilados para microcontrolador, comprobaciones CAD y medidas físicas.
+Indica si el resultado procede de un cálculo, una simulación, una prueba en el ordenador, una compilación para microcontrolador, una comprobación CAD o un ensayo físico.
 
 ## Incidencias y limitaciones
 

@@ -1,14 +1,12 @@
 # Proyectos
 
-Los cuatro proyectos acumulan los conocimientos adquiridos durante el curso:
+A lo largo del curso desarrollaremos cuatro proyectos. En cada uno reutilizaremos parte del trabajo anterior.
 
 | Proyecto | Trabajo |
 | --- | --- |
-| P01 | Procesamiento modular de medidas en C. |
-| P02 | Firmware bare-metal que reutiliza los módulos de P01. |
-| P03 | Firmware concurrente con FreeRTOS que amplía P02. |
-| P04 | Integración de firmware y electrónica de SolarSense. |
+| [P01](P01_programacion_c/README.md) | Procesamiento modular de medidas en C. |
+| [P02](P02_firmware_embebido/README.md) | Firmware bare-metal que reutiliza los módulos de P01. |
+| [P03](P03_firmware_freertos/README.md) | Firmware concurrente con FreeRTOS que amplía P02. |
+| [P04](P04_solarsense_integracion/README.md) | Integración de firmware y electrónica de SolarSense. |
 
-Cada proyecto tendrá un enunciado, sus archivos de partida y las pruebas oficiales que correspondan a los requisitos. Las entregas deben quedar bajo la carpeta personal del estudiante, conservando el nombre del proyecto oficial.
-
-El alcance detallado y los recursos se publicarán con el catálogo definitivo. El proyecto de integración no se considerará verificado físicamente hasta que se disponga de evidencia de laboratorio.
+Consulta los enunciados del libro y utiliza los archivos de partida y las pruebas correspondientes a los requisitos de cada proyecto. Guarda tus entregas en tu carpeta personal, manteniendo el nombre de la carpeta oficial. Para verificar físicamente el proyecto de integración será necesario disponer de resultados de laboratorio.

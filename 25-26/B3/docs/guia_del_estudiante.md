@@ -1,6 +1,6 @@
-# Guía del estudiante (Promoción 25-26 · B3)
+# Guía del estudiante de B3 (25-26)
 
-Puedes seguir este bloque sin experiencia previa en C, microcontroladores, FreeRTOS, electrónica ni diseño de PCB. Todas las actividades obligatorias de **Núcleo** pueden completarse y verificarse en ordenador anfitrión; las tareas opcionales que requieren placa física o instrumentación de banco lo indican explícitamente.
+Puedes empezar el bloque aunque nunca hayas programado en C ni hayas trabajado con microcontroladores, FreeRTOS, electrónica o PCB. Las actividades de Núcleo se pueden completar desde el ordenador con los recursos de programación, simulación y diseño del curso. Los ensayos opcionales con una placa física o instrumentos de laboratorio se indican en sus enunciados.
 
 ## Preparación del repositorio
 
@@ -15,7 +15,7 @@ git fetch upstream
 cd 25-26
 ```
 
-Sustituye `tu_usuario` por tu nombre de usuario de GitHub. Mantén `Curso_de_formacion/25-26/` como directorio de trabajo habitual para que todas las rutas `B3/...` del libro ([`B3/docs/curso.pdf`](curso.pdf)) resuelvan directamente.
+Sustituye `tu_usuario` por tu nombre de usuario de GitHub. Mantén `Curso_de_formacion/25-26/` como directorio de trabajo habitual para que todas las rutas `B3/...` del libro ([`B3/docs/curso.pdf`](curso.pdf)) funcionen desde esa carpeta.
 
 ## Herramientas por etapa
 
@@ -23,7 +23,7 @@ Sustituye `tu_usuario` por tu nombre de usuario de GitHub. Mantén `Curso_de_for
 | --- | --- | --- |
 | Programación en C11 (Caps. 2–3, `P01`) | `gcc`/`clang`, `gdb`, `cmake`, `make`/`ninja` | [`instalacion_c.md`](instalacion_c.md) |
 | Microcontroladores (Cap. 4, `P02`) | `arm-none-eabi-gcc`, `pico-sdk` (`PICO_SDK_PATH`); destino `HOST` disponible sin placa | [`instalacion_pico_freertos.md`](instalacion_pico_freertos.md) |
-| Tiempo real (Caps. 5–11, `P03`, `MXGS-01`) | `FreeRTOS-Kernel` (`FREERTOS_KERNEL_PATH`, puerto POSIX en anfitrión o RP2040) | [`instalacion_pico_freertos.md`](instalacion_pico_freertos.md) |
+| Tiempo real (Caps. 5–11, `P03`, `MXGS-01`) | `FreeRTOS-Kernel` (`FREERTOS_KERNEL_PATH`); puerto POSIX en el ordenador | [`instalacion_pico_freertos.md`](instalacion_pico_freertos.md) |
 | Electrónica (Caps. 12–16) | `ngspice` (`ngspice-47`) | [`curso.pdf`](curso.pdf) |
 | Diseño de PCB (Caps. 18–23) | KiCad 10 (`eeschema`, `pcbnew`, `gerbview`, `kicad-cli`) | [`curso.pdf`](curso.pdf) |
 

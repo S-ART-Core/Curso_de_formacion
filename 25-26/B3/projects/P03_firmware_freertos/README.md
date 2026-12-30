@@ -1,8 +1,9 @@
-# Proyecto P03 — Firmware concurrente FreeRTOS (reutilizando `P01` y `P02`)
+# P03 · Firmware concurrente con FreeRTOS
 
-Migra la aplicación `P02` a cuatro tareas concurrentes (`vTaskEvent`, `vTaskAdq`, `vTaskTelemetria`, `vTaskDiag`) con cola acotada, mutex con herencia de prioridad y semáforo contador desde ISR.
+Adapta la aplicación de P02, reutilizando la biblioteca de P01. Organiza el firmware en cuatro tareas (`vTaskEvent`, `vTaskAdq`, `vTaskTelemetria`, `vTaskDiag`) y utiliza una cola de capacidad limitada, un mutex con herencia de prioridad y un semáforo contador activado desde la ISR.
 
-- En `HOST`: verifica la concurrencia funcional, integridad de cola y protección por mutex mediante `pthreads` y sanitizadores ASan/UBSan (sin inferir cumplimiento de plazos físicos de tiempo real).
-- En `RP2040` / `FreeRTOS-Kernel`: emplea `config/FreeRTOSConfig.h` y `vTaskDelayUntil`.
+Puedes comenzar con las pruebas en el ordenador: se utilizan `pthreads` y los sanitizadores ASan/UBSan para comprobar la concurrencia funcional, la integridad de la cola y la exclusión mutua.
 
-La compilación y las comprobaciones en anfitrión no acreditan el funcionamiento físico en RP2040. La compilación cruzada de esta publicación queda pendiente de verificación.
+Para el caso MXGS, configura `FREERTOS_KERNEL_PATH` para compilar las pruebas con FreeRTOS-Kernel y su puerto POSIX. Estudia el archivo `config/FreeRTOSConfig.h` y el uso de `vTaskDelayUntil` al desarrollar la versión para RP2040. Consulta la [guía de instalación](../../docs/instalacion_pico_freertos.md).
+
+Los resultados obtenidos en el ordenador permiten comprobar el comportamiento funcional, pero los plazos físicos requieren mediciones en el microcontrolador. El CMake de esta carpeta proporciona las pruebas en el ordenador; la compilación cruzada y la ejecución en RP2040 quedan pendientes de preparación y verificación.

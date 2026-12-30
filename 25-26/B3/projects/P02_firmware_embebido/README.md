@@ -1,7 +1,7 @@
-# Proyecto P02 — Firmware embebido bare-metal (reutilizando `p01_core/`)
+# P02 · Firmware embebido bare-metal
 
-Integra la biblioteca portable `p01_core/` de `P01` con la capa `hal/` (GPIO, temporizador no bloqueante, ADC, UART, I2C) y una arquitectura *superloop* no bloqueante con cola de eventos desde ISR.
+Reutiliza la biblioteca portable `p01_core/` que desarrollaste en P01 e integra la capa `hal/` para GPIO, temporización no bloqueante, ADC, UART e I2C. Organiza el programa mediante un lazo principal (*superloop*) no bloqueante y una cola para atender los eventos procedentes de la ISR.
 
-Compilable en modo anfitrión (`-DB3_TARGET=HOST`) y preparado para compilación cruzada ARM con Pico SDK (`-DB3_TARGET=PICO`).
+Podrás compilar y probar el proyecto en tu ordenador (`-DB3_TARGET=HOST`). Con el compilador ARM y Pico SDK puedes seleccionar el destino `-DB3_TARGET=PICO`. Consulta la [guía del entorno embebido](../../docs/instalacion_pico_freertos.md).
 
-La compilación y las comprobaciones en anfitrión no acreditan el funcionamiento físico en RP2040. La compilación cruzada de esta publicación queda pendiente de verificación.
+Las pruebas en el ordenador comprueban la aplicación con periféricos simulados. Falta verificar la compilación cruzada de esta versión del proyecto y su funcionamiento sobre un RP2040 físico.

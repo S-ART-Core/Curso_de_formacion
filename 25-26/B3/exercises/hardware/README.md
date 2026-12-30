@@ -1,5 +1,5 @@
 # Ejercicios de electrónica y PCB
 
-Comenzarás por circuitos pequeños y sus modelos de simulación. Después realizarás el esquemático, el diseño físico y la verificación de una primera placa sencilla antes de trabajar en SolarSense.
+Comenzaremos calculando y simulando circuitos pequeños. Después dibujaremos el esquema, diseñaremos la PCB y comprobaremos una primera placa sencilla antes de trabajar en SolarSense.
 
-Cada actividad incorporará los archivos necesarios, los criterios de aceptación y la modalidad de trabajo: cálculo, simulación, diseño en KiCad o laboratorio. Las comprobaciones físicas se realizarán cuando se disponga del equipo correspondiente.
+En el enunciado de cada actividad encontrarás los archivos que debes utilizar, los requisitos y las comprobaciones que debes realizar: cálculos, simulaciones, diseño con KiCad o ensayos de laboratorio. Para estos últimos necesitarás disponer de la placa y de la instrumentación correspondiente.
